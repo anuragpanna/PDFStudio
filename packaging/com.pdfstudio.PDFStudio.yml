@@ -1,0 +1,26 @@
+# Flatpak manifest (experimental until built with flatpak-builder in CI).
+# Build: flatpak-builder --user --install-deps-from=flathub build-dir packaging/com.pdfstudio.PDFStudio.yml
+app-id: com.pdfstudio.PDFStudio
+runtime: org.gnome.Platform
+runtime-version: '48'
+sdk: org.gnome.Sdk
+command: pdfstudio
+finish-args:
+  - --share=ipc
+  - --socket=fallback-x11
+  - --socket=wayland
+  - --device=dri
+  - --filesystem=home
+  - --talk-name=org.freedesktop.Notifications
+modules:
+  - name: pdfstudio
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 pdfstudio-launcher.sh /app/bin/pdfstudio
+      - cp -r pdfstudio vendor vendor_tesseract /app/share/pdfstudio/
+      - install -Dm644 com.pdfstudio.PDFStudio.desktop /app/share/applications/com.pdfstudio.PDFStudio.desktop
+      - install -Dm644 icons/com.pdfstudio.PDFStudio.svg /app/share/icons/hicolor/scalable/apps/com.pdfstudio.PDFStudio.svg
+      - cp -r icons/hicolor /app/share/icons/hicolor/
+    sources:
+      - type: dir
+        path: ..

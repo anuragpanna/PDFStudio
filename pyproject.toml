@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pdfstudio"
+version = "1.0.0"
+description = "PDF Studio - ultimate PDF manipulation suite for Ubuntu Linux (GTK4/libadwaita)"
+requires-python = ">=3.12"
+dependencies = [
+    "PyMuPDF>=1.24",
+    "Pillow>=10",
+    "segno>=1.6",
+    "openpyxl>=3.1",
+]
+
+[project.scripts]
+pdfstudio = "pdfstudio.cli:main"
+pdfstudio-gui = "pdfstudio.app:main"

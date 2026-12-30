@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=PDF Studio
+GenericName=PDF Manipulation Suite
+Comment=Create, edit, organize, convert, compress, OCR and secure PDF documents
+Exec=pdfstudio %U
+Icon=com.pdfstudio.PDFStudio
+Terminal=false
+Categories=Office;
+Keywords=pdf;merge;split;compress;ocr;convert;edit;
+MimeType=application/pdf;
+StartupWMClass=com.pdfstudio.PDFStudio
